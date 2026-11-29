@@ -8,6 +8,18 @@ tag. Politique de version : [README](README.md#versions).
 
 ---
 
+## Non publié
+
+### Corrigé
+
+- **Questions des corrigés reportés** (`solutions=end`) : la boîte qui rejoue
+  un corrigé ne remettait pas le compteur des questions à zéro, et la
+  numérotation continuait d'un corrigé au suivant (7, 8, puis 9, 10…).
+  `\ocotssolutionbox` repart maintenant de 1. Non-régression :
+  `examples/variants/solutions-end.tex` et `check-solutions.sh` (#123).
+
+---
+
 ## v1.16.0 — 2026-11-25
 
 ### Ajouté

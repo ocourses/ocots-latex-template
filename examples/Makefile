@@ -55,6 +55,10 @@
 # le sujet (solutions=none) et aucune dans le corrige -- ocots-latex-template#85.
 # Defaut silencieux lui aussi.
 #
+# `check` relit aussi variants/solutions-end.pdf avec check-solutions.sh : les
+# questions d'un corrige reporte (solutions=end) repartent de 1 --
+# ocots-latex-template#123. Defaut silencieux lui aussi.
+#
 # `check` refuse aussi un label multiplement defini dans variants/compat : une
 # boite de l'ancienne syntaxe a clef vide (`\begin{mydefinition}{Titre}{}',
 # `myexercisecb<>') ne pose pas d'etiquette -- elle posait le prefixe seul,
@@ -92,7 +96,7 @@ VARIANTS := fr-none fr-inline en-end compat header-article slides-hook slides-ap
             math-modules draft binding institution-inp institution-insa \
             paper-preprint paper-draft paper-fr \
             paper-cleveref paper-cleveref-fr spacing qed-lone slides-qed-overlay td-numbering \
-            answerspace-none answerspace-inline
+            answerspace-none answerspace-inline solutions-end
 
 # Le template est trouvé par TEXINPUTS : les documents n'ont plus de chemin
 # relatif à tenir à jour, contrairement au \relativePath de la v0 (défaut D12).
@@ -249,6 +253,12 @@ check:
 	    echo "  variants/answerspace : ESPACE DE REPONSE ERRONE"; echo "$$bad" | sed 's/^/      /'; status=1; }; \
 	else \
 	  echo "  variants/answerspace : PDF non produit"; status=1; \
+	fi; \
+	if [ -f variants/solutions-end.pdf ]; then \
+	  bad=$$(./check-solutions.sh variants/solutions-end.pdf 2>&1) || { \
+	    echo "  variants/solutions-end : CORRIGES REPORTES ERRONES"; echo "$$bad" | sed 's/^/      /'; status=1; }; \
+	else \
+	  echo "  variants/solutions-end : PDF non produit"; status=1; \
 	fi; \
 	if [ -f themes/ocots/poly.pdf ]; then \
 	  dups=$$(./check-numbering.sh themes/ocots/poly.pdf 2>&1) || { \

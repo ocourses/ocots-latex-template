@@ -296,7 +296,11 @@
     title={\ocotsstring{solution-of}~\ref{ocots@ex@#1}~%
            \ocotsstring{page-abbr}~\pageref{ocots@ex@#1}~:},
     phantomlabel={ocots@sol@#1},
-    attach title to upper=~}{\input{#2}}
+    attach title to upper=~}{%
+    % Les questions du corrige repartent de 1 : sans cette remise a zero, le
+    % compteur garde la valeur du dernier enonce compose et la numerotation
+    % continue d'un corrige au suivant (ocots-latex-template#123).
+    \setcounter{question}{0}\input{#2}}
 \fi\fi
 
 % ---------------------------------------------------------------------------

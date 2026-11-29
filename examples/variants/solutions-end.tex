@@ -1,0 +1,63 @@
+% Variante de non-regression : corriges reportes en fin de document
+% (solutions=end). Lue par check-solutions.sh :
+%   - les questions d'un corrige repartent de 1 (ocots-latex-template#123) ;
+%     la numerotation continuait d'un corrige au suivant.
+% Chaque question de corrige porte un marqueur SOLCHECK <exercice> <question>.
+\documentclass[11pt]{ocots-book}
+\usepackage[lang=fr, theme=ocots, solutions=end, math=analysis]{ocots}
+
+\title{Variante : corrigés reportés}
+\author{Prénom \textsc{Nom}}
+\date{\today}
+
+\begin{document}
+
+\ocotscollectsolutions
+
+\chapter{Premier chapitre}
+\section{Une section}
+
+\begin{exercise}
+    Un exercice à deux questions.
+    \begin{question}
+        Première question.
+    \end{question}
+    \begin{question}
+        Seconde question.
+    \end{question}
+\solution
+    \begin{question}
+        SOLCHECK un un
+    \end{question}
+    \begin{question}
+        SOLCHECK un deux
+    \end{question}
+\end{exercise}
+
+\begin{exercise}
+    Un exercice à trois questions.
+    \begin{question}
+        Première question.
+    \end{question}
+    \begin{question}
+        Deuxième question.
+    \end{question}
+    \begin{question}
+        Troisième question.
+    \end{question}
+\solution
+    \begin{question}
+        SOLCHECK deux un
+    \end{question}
+    \begin{question}
+        SOLCHECK deux deux
+    \end{question}
+    \begin{question}
+        SOLCHECK deux trois
+    \end{question}
+\end{exercise}
+
+\chapter*{Corrigés}
+\ocotsprintsolutions
+
+\end{document}
