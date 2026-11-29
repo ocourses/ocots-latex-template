@@ -10,6 +10,19 @@ tag. Politique de version : [README](README.md#versions).
 
 ## Non publié
 
+### Ajouté
+
+- **Intertitres dans les corrigés reportés** (`solutions=end`) :
+  `\ocotscollectsolutions[headings=chapter]` fait précéder les corrigés de
+  chaque chapitre d'un intertitre « Chapitre n  Titre » (« Annexe A » pour une
+  annexe), avec une entrée de table des matières et la marque de l'en-tête de
+  page. Utile pour imprimer tous les corrigés d'un polycopié en fin de
+  document. Un chapitre sans exercice corrigé n'a pas d'intertitre ; le titre
+  court du chapitre est utilisé s'il est donné. L'intertitre est composé par
+  `\ocotssolutionheading`, redéfinissable. Sans l'option, rien ne change.
+  Non-régression : `examples/variants/solutions-headings.tex` et
+  `check-solution-headings.sh`.
+
 ### Corrigé
 
 - **Espace entre deux questions** : `question` et `subquestion` posaient

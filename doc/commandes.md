@@ -238,6 +238,7 @@ modifié. **Ne pas compenser par un `\vspace` négatif**, ni repousser le
 
 ```latex
 \ocotscollectsolutions                    % début de partie (mode end)
+                                          % [headings=chapter] : un intertitre par chapitre
 
 \begin{exercise}[label=matrices, points=4]
     Énoncé.
@@ -260,6 +261,17 @@ modifié. **Ne pas compenser par un `\vspace` négatif**, ni repousser le
 - L'option `solutions=none|inline|end` du paquet décide du reste. En `none` et
   `inline`, `\ocotscollectsolutions` / `\ocotsprintsolutions` sont des
   instructions vides : **le document ne change pas d'un mode à l'autre**.
+- **Tous les corrigés en fin de polycopié** : un seul
+  `\ocotscollectsolutions[headings=chapter]` au début du corps et un seul
+  `\ocotsprintsolutions` à la fin (par exemple dans un `\chapter*{Corrigés
+  des exercices}`). Chaque chapitre qui a un exercice corrigé reçoit un
+  intertitre « Chapitre n  Titre » (« Annexe A  Titre » pour une annexe), avec
+  une entrée de table des matières et la marque de l'en-tête de page ; un
+  chapitre sans exercice corrigé n'en a pas. Le titre est le titre court du
+  chapitre s'il est donné. L'intertitre est composé par
+  `\ocotssolutionheading{<Chapitre n>}{<titre>}`, qu'un document peut
+  redéfinir (`\RenewDocumentCommand`). Défaut : `headings=none`, aucun
+  intertitre, comme avant. Classes à chapitres seulement (`ocots-book`).
 - **`exercise*`** : même habillage, sans numéro et sans incrément du compteur
   des exercices (utile pour reprendre un seul exercice du polycopié dans des
   diapositives). Accepte `points=`. Sans numéro, son corrigé ne peut pas être

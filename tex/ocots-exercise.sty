@@ -290,6 +290,7 @@
             \pageref{ocots@sol@\thetcbcounter})~:},
     label={ocots@ex@\thetcbcounter},
     lowerbox=ignored,
+    code={\ocots@sol@chapterhead},
     savelowerto={ocots-solution-\thetcbcounter.tex},
     record={\string\ocotssolutionbox{\thetcbcounter}%
             {ocots-solution-\thetcbcounter.tex}},
@@ -391,19 +392,65 @@
 % ---------------------------------------------------------------------------
 % Pilotage depuis le document
 %
-%   \ocotscollectsolutions      au debut d'une partie
-%   \ocotsprintsolutions        la ou les corriges doivent apparaitre
+%   \ocotscollectsolutions                    au debut d'une partie
+%   \ocotscollectsolutions[headings=chapter]  idem, un intertitre par chapitre
+%   \ocotsprintsolutions                      la ou les corriges doivent apparaitre
 %
 % En mode `none' et `inline', ce sont des instructions vides : le document ne
 % change pas d'une version a l'autre, seule l'option bouge.
+%
+% Intertitres (headings=chapter, mode `end', classes a chapitres) : quand les
+% corriges de plusieurs chapitres sont imprimes ensemble, par exemple tous en
+% fin de polycopie, le premier exercice corrige d'un chapitre enregistre, avant
+% son corrige, une ligne \ocotssolutionheading{<Chapitre n>}{<titre>}. A
+% l'impression, elle compose l'intertitre. Un chapitre sans exercice corrige
+% n'en a pas. Le nom (« Chapitre », « Annexe ») est \@chapapp, le titre celui
+% que recoit \chaptermark : le titre court s'il est donne. L'enregistrement
+% passe par la cle `code' de la boite, executee avant `record' : avec
+% `before upper', l'intertitre suivait le premier corrige.
+%
+% \ocotssolutionheading compose l'intertitre : \section* non numerotee, entree
+% de table des matieres au niveau section, marque droite (en-tete de page).
+% Un document peut le redefinir (\RenewDocumentCommand).
+\newif\ifocots@sol@headings
+\pgfqkeys{/ocots/solutions}{%
+  headings/.is choice,
+  headings/none/.code={\ocots@sol@headingsfalse},
+  headings/chapter/.code={\ocots@sol@headingstrue}}
+\def\ocots@sol@lastchap{}
+\def\ocots@sol@chaptitle{}
+\AtBeginDocument{%
+  \@ifundefined{chaptermark}{}{%
+    \let\ocots@sol@origchaptermark\chaptermark
+    \renewcommand{\chaptermark}[1]{%
+      \gdef\ocots@sol@chaptitle{#1}\ocots@sol@origchaptermark{#1}}}}
+\newcommand{\ocots@sol@chapterhead}{%
+  \ifocots@sol@headings
+    \@ifundefined{c@chapter}{}{%
+      \edef\@tempa{\@chapapp\space\thechapter}%
+      \ifx\@tempa\ocots@sol@lastchap\else
+        \global\let\ocots@sol@lastchap\@tempa
+        \tcbrecord{\string\ocotssolutionheading
+          {\@tempa}{\unexpanded\expandafter{\ocots@sol@chaptitle}}}%
+      \fi}%
+  \fi}
+\NewDocumentCommand{\ocotssolutionheading}{mm}{%
+  \section*{#1\quad #2}%
+  \ifdefined\phantomsection\phantomsection\fi
+  \addcontentsline{toc}{section}{#1\quad #2}%
+  \markright{#1}}
 \ifx\ocots@solutions\ocots@sol@none
-  \newcommand{\ocotscollectsolutions}{}
+  \NewDocumentCommand{\ocotscollectsolutions}{O{}}{}
   \newcommand{\ocotsprintsolutions}{}
 \else\ifx\ocots@solutions\ocots@sol@inline
-  \newcommand{\ocotscollectsolutions}{}
+  \NewDocumentCommand{\ocotscollectsolutions}{O{}}{}
   \newcommand{\ocotsprintsolutions}{}
 \else
-  \newcommand{\ocotscollectsolutions}{\tcbstartrecording}
+  % L'intertitre du chapitre courant est repete au debut de chaque collecte :
+  % des corriges imprimes partie par partie gardent leurs intertitres.
+  \NewDocumentCommand{\ocotscollectsolutions}{O{}}{%
+    \ocots@sol@headingsfalse\pgfqkeys{/ocots/solutions}{#1}%
+    \gdef\ocots@sol@lastchap{}\tcbstartrecording}
   \newcommand{\ocotsprintsolutions}{\tcbstoprecording\tcbinputrecords}
 \fi\fi
 

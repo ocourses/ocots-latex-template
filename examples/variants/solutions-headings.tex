@@ -1,0 +1,63 @@
+% Variante de non-regression : corriges de tout le document imprimes en fin
+% de polycopie, avec un intertitre par chapitre
+% (\ocotscollectsolutions[headings=chapter]). Lue par
+% check-solution-headings.sh :
+%   - chaque chapitre qui a un exercice corrige a son intertitre, avant son
+%     premier corrige (« Chapitre 1 », « Annexe A ») ;
+%   - un chapitre sans exercice corrige n'en a pas ;
+%   - le titre court du chapitre est utilise s'il est donne.
+\documentclass[11pt]{ocots-book}
+\usepackage[lang=fr, theme=ocots, solutions=end, math=analysis]{ocots}
+
+\title{Variante : corrigés en fin de polycopié}
+\author{Prénom \textsc{Nom}}
+\date{\today}
+
+\begin{document}
+
+\tableofcontents
+
+\ocotscollectsolutions[headings=chapter]
+
+\chapter{Premier chapitre}
+\section{Une section}
+
+\begin{exercise}
+    Premier exercice.
+\solution
+    HEADCHECK corrige un
+\end{exercise}
+
+\begin{exercise}
+    Deuxième exercice.
+\solution
+    HEADCHECK corrige deux
+\end{exercise}
+
+\chapter{Chapitre sans exercice}
+\section{Une section}
+Du texte.
+
+\chapter[Titre court]{Un titre long qui ne sert pas dans les corrigés}
+\section{Une section}
+
+\begin{exercise}
+    Troisième exercice.
+\solution
+    HEADCHECK corrige trois
+\end{exercise}
+
+\appendix
+\chapter{Une annexe}
+\section{Une section}
+
+\begin{exercise}
+    Exercice d'annexe.
+\solution
+    HEADCHECK corrige quatre
+\end{exercise}
+
+\chapter*{Corrigés des exercices}
+\ocotsprintsolutions
+
+\end{document}
