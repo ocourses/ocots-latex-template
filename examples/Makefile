@@ -59,6 +59,11 @@
 # questions d'un corrige reporte (solutions=end) repartent de 1 --
 # ocots-latex-template#123. Defaut silencieux lui aussi.
 #
+# `check` relit aussi variants/solutions-headings.pdf avec
+# check-solution-headings.sh : avec \ocotscollectsolutions[headings=chapter],
+# chaque chapitre qui a un exercice corrige a son intertitre, avant son premier
+# corrige, et un chapitre sans exercice n'en a pas. Defaut silencieux lui aussi.
+#
 # `check` refuse aussi un label multiplement defini dans variants/compat : une
 # boite de l'ancienne syntaxe a clef vide (`\begin{mydefinition}{Titre}{}',
 # `myexercisecb<>') ne pose pas d'etiquette -- elle posait le prefixe seul,
@@ -96,7 +101,7 @@ VARIANTS := fr-none fr-inline en-end compat header-article slides-hook slides-ap
             math-modules draft binding institution-inp institution-insa \
             paper-preprint paper-draft paper-fr \
             paper-cleveref paper-cleveref-fr spacing qed-lone slides-qed-overlay td-numbering \
-            answerspace-none answerspace-inline solutions-end
+            answerspace-none answerspace-inline solutions-end solutions-headings
 
 # Le template est trouvé par TEXINPUTS : les documents n'ont plus de chemin
 # relatif à tenir à jour, contrairement au \relativePath de la v0 (défaut D12).
@@ -259,6 +264,12 @@ check:
 	    echo "  variants/solutions-end : CORRIGES REPORTES ERRONES"; echo "$$bad" | sed 's/^/      /'; status=1; }; \
 	else \
 	  echo "  variants/solutions-end : PDF non produit"; status=1; \
+	fi; \
+	if [ -f variants/solutions-headings.pdf ]; then \
+	  bad=$$(./check-solution-headings.sh variants/solutions-headings.pdf 2>&1) || { \
+	    echo "  variants/solutions-headings : INTERTITRES DE CORRIGES ERRONES"; echo "$$bad" | sed 's/^/      /'; status=1; }; \
+	else \
+	  echo "  variants/solutions-headings : PDF non produit"; status=1; \
 	fi; \
 	if [ -f themes/ocots/poly.pdf ]; then \
 	  dups=$$(./check-numbering.sh themes/ocots/poly.pdf 2>&1) || { \
