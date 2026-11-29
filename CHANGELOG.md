@@ -12,6 +12,11 @@ tag. Politique de version : [README](README.md#versions).
 
 ### Corrigé
 
+- **Espace entre deux questions** : `question` et `subquestion` posaient
+  `\topsep`, mais pas `\partopsep`, que LaTeX ajoute quand la liste s'ouvre
+  après un `\par`, c'est-à-dire toujours. L'écart réel valait 6 pt plus le
+  `\partopsep` de la classe, avec un étirement en plus. `\partopsep` est
+  maintenant nul : l'écart est le `\topsep` voulu (#122).
 - **Questions des corrigés reportés** (`solutions=end`) : la boîte qui rejoue
   un corrigé ne remettait pas le compteur des questions à zéro, et la
   numérotation continuait d'un corrigé au suivant (7, 8, puis 9, 10…).

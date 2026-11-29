@@ -133,10 +133,14 @@
   \ifx\ocots@as@exercise\@empty\ocots@as@default\else\ocots@as@exercise\fi}
 \newcommand{\answerspace}[1][\ocots@as@current]{\ocots@as@put{#1}}
 
+% Une question suit toujours un \par (fin de la question precedente ou du
+% texte d'introduction) : la trivlist s'ouvre en mode vertical, et LaTeX
+% ajouterait \partopsep au \topsep. \partopsep est donc annule, pour que
+% l'ecart entre deux questions soit bien \topsep (ocots-latex-template#122).
 \NewDocumentEnvironment{question}{!O{}}
   {\def\ocots@as@local{\ocots@as@current}\pgfqkeys{/ocots/question}{#1}%
    \ocots@as@open
-   \normalsize\normalfont\topsep6\p@\@plus6\p@\relax\ocots@as@flat\trivlist
+   \normalsize\normalfont\topsep6\p@\@plus6\p@\partopsep\z@skip\relax\ocots@as@flat\trivlist
    \refstepcounter{question}%
    \ifocots@exam
      \item[\bfseries\hspace{0.5em}\hskip\labelsep
@@ -150,7 +154,7 @@
 \NewDocumentEnvironment{subquestion}{!O{}}
   {\def\ocots@as@local{0pt}\pgfqkeys{/ocots/question}{#1}%
    \ocots@as@open
-   \normalsize\normalfont\topsep6\p@\@plus6\p@\relax\ocots@as@flat\trivlist
+   \normalsize\normalfont\topsep6\p@\@plus6\p@\partopsep\z@skip\relax\ocots@as@flat\trivlist
    \refstepcounter{subquestion}%
    \ifocots@exam
      \item[\bfseries\hspace{1.5em}\hskip\labelsep
