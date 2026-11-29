@@ -12,8 +12,10 @@
 
 % ---------------------------------------------------------------------------
 % Geometrie
-\RequirePackage[a4paper,includeheadfoot,margin=2.8cm]{geometry}
-\setlength{\headheight}{14pt}
+% headheight passe par geometry, qui en tient compte dans la hauteur du texte
+% (includeheadfoot). 14pt etait juste trop court pour l'en-tete en gras
+% (fancyhdr demandait 14.03pt et avertissait a chaque page concernee).
+\RequirePackage[a4paper,includeheadfoot,margin=2.8cm,headheight=15pt]{geometry}
 
 % Decalage de reliure, si l'option binding= est renseignee.
 \ifdim\ocots@binding>0pt
@@ -42,6 +44,22 @@
 % ---------------------------------------------------------------------------
 % Titres
 \RequirePackage{titlesec}
+
+% Un titre de section ne reste pas seul en bas de page. Le \nobreak de titlesec
+% suffit devant du texte, pas devant une boite tcolorbox secable (hypothese,
+% remarque...) : faute de place, tcolorbox la renvoie a la page suivante en
+% laissant le titre derriere (« Using nobreak failed »). On demande donc, avant
+% le titre, la place du titre et des premieres lignes.
+\RequirePackage{needspace}
+\RequirePackage{etoolbox}
+% Au debut du document : titlesec redefinit \section et \subsection quand le
+% theme applique ses \titleformat, ce qui effacerait un patch pose ici.
+\AtBeginDocument{%
+  \pretocmd{\section}{\par\needspace{7\baselineskip}}{}%
+    {\PackageWarning{ocots}{\string\section\space non modifie}}%
+  \pretocmd{\subsection}{\par\needspace{6\baselineskip}}{}%
+    {\PackageWarning{ocots}{\string\subsection\space non modifie}}}
+
 \RequirePackage{xhfill}          % \xrfill : les filets du titre de chapitre
 
 % \leavevmode est indispensable : \xrfill pose des \leaders, qui exigent d'etre
