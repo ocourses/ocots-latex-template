@@ -8,6 +8,25 @@ tag. Politique de version : [README](README.md#versions).
 
 ---
 
+## Non publié
+
+### Corrigé
+
+- **Titre seul en bas de page devant une boîte** (`ocots-book`) : devant une
+  boîte sécable (hypothèse, remarque…), le `\nobreak` de titlesec ne suffit
+  pas ; faute de place, tcolorbox renvoyait la boîte à la page suivante en
+  laissant le titre derrière (« Using nobreak failed »). Une section réserve
+  désormais 7 lignes, une sous-section 6 (`needspace`), avant son titre.
+- **`\headheight` trop court** (`ocots-book`) : 14 pt, quand fancyhdr en
+  demandait 14,03 et avertissait à chaque page concernée. Il passe à 15 pt,
+  par l'option `headheight` de geometry, qui en tient compte dans la hauteur
+  du texte (1 pt de moins).
+- **Signets des intertitres de corrigés** (`headings=chapter`) : le `\quad`
+  de « Chapitre n  Titre » provoquait un avertissement hyperref par
+  intertitre ; le signet reçoit une espace simple (`\texorpdfstring`).
+
+---
+
 ## v1.17.0 — 2026-11-29
 
 ### Ajouté

@@ -413,6 +413,9 @@
 % de table des matieres au niveau section, marque droite (en-tete de page).
 % Un document peut le redefinir (\RenewDocumentCommand).
 \newif\ifocots@sol@headings
+% \texorpdfstring sans hyperref (ocots-exam, par exemple) : le texte TeX.
+\newcommand{\ocots@sol@texorpdf}[2]{%
+  \ifdefined\texorpdfstring\texorpdfstring{#1}{#2}\else#1\fi}
 \pgfqkeys{/ocots/solutions}{%
   headings/.is choice,
   headings/none/.code={\ocots@sol@headingsfalse},
@@ -434,10 +437,13 @@
           {\@tempa}{\unexpanded\expandafter{\ocots@sol@chaptitle}}}%
       \fi}%
   \fi}
+% Le \quad n'a pas de sens dans un signet PDF : hyperref le remplacerait par
+% une espace en avertissant (« Token not allowed in a PDF string »), une fois
+% par intertitre. \texorpdfstring donne au signet une espace simple.
 \NewDocumentCommand{\ocotssolutionheading}{mm}{%
-  \section*{#1\quad #2}%
+  \section*{\ocots@sol@texorpdf{#1\quad #2}{#1 #2}}%
   \ifdefined\phantomsection\phantomsection\fi
-  \addcontentsline{toc}{section}{#1\quad #2}%
+  \addcontentsline{toc}{section}{\ocots@sol@texorpdf{#1\quad #2}{#1 #2}}%
   \markright{#1}}
 \ifx\ocots@solutions\ocots@sol@none
   \NewDocumentCommand{\ocotscollectsolutions}{O{}}{}
