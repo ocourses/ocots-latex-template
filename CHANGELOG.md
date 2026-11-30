@@ -10,6 +10,15 @@ tag. Politique de version : [README](README.md#versions).
 
 ## Non publié
 
+### Ajouté
+
+- **Clé `note=` des exercices** (`exercise`, `exercise*`) : nomme un exercice
+  sans perdre l'en-tête habituel. `\begin{exercise}[note={Méthode de tir}]`
+  donne « Exercice 3.6.7 (Méthode de tir) (solution p. 46) : », et le corrigé
+  reporté reprend la note (« Solution de l'Exercice 3.6.7 (Méthode de tir)
+  p. 46 : »). Sans note, aucune parenthèse. Même clé que les boîtes de
+  résultats (#121).
+
 ### Corrigé
 
 - **Titre des boîtes non numérotées** (`theorem*`, `definition*`,

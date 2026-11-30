@@ -253,6 +253,7 @@ modifié. **Ne pas compenser par un `\vspace` négatif**, ni repousser le
 |------------------------------|-------|
 | `label=<nom>` | pose `\label{<nom>}` tel quel |
 | `points=<n>` | affiche `(n points)` après le numéro |
+| `note={<nom>}` | nomme l'exercice : « Exercice 3.6.7 (<nom>) (solution p. 46) : », repris dans l'en-tête du corrigé ; sans note, pas de parenthèse (`title=` remplacerait tout l'en-tête) |
 | `nosolution` | exclut ce corrigé quel que soit le mode |
 
 - **`\solution` est une commande, pas un environnement** (`\begin{solution}`
