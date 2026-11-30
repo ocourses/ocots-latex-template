@@ -110,11 +110,11 @@ outre que chaque preset se charge sous chaque palette. Le filet latéral
 ## Compilation
 
 ```bash
-make                        # tout : 16 supports, 68+20 variantes, verification
+make                        # tout : 16 supports, 68+21 variantes, verification
 make themes                 # les 16 supports (4 themes x 4 supports)
 make themes/legacy/poly     # un seul document
 make theme-variants         # les 68 variantes de facette (par theme)
-make variants               # les 20 variantes independantes du theme
+make variants               # les 21 variantes independantes du theme
 make check                  # revérifie les journaux sans recompiler
 make clean                  # nettoie les auxiliaires
 make mrproper                # nettoie tout, PDF compris

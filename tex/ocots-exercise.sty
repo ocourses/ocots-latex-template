@@ -179,6 +179,16 @@
 \DeclareRobustCommand{\ocots@ex@pointstext}{%
   \ifx\ocots@ex@points\@empty\else~(\ocots@ex@points~\ocotsstring{points})\fi}
 
+% Nom de l'exercice, comme la note des boites de resultats :
+%   \begin{exercise}[note={Methode de tir}]
+%   Exercice 3.6.7 (Methode de tir) (solution p. 46) :
+% La parenthese n'apparait que si une note est donnee. Le corrige la reprend
+% dans son en-tete. (title= remplacerait tout l'en-tete : il reste reserve a
+% ce cas.)
+\tcbset{note/.store in=\ocots@ex@note, note={}}
+\DeclareRobustCommand{\ocots@ex@notetext}{%
+  \ifx\ocots@ex@note\@empty\else~(\ocots@ex@note)\fi}
+
 % ---------------------------------------------------------------------------
 % Compteurs de numerotation
 %
@@ -273,19 +283,19 @@
   % ----- solutions=none : la partie basse est ignoree, rien n'est ecrit.
   \expandafter\NewTColorBox\expandafter[\ocots@ex@counter]{exercise}{ O{} }{%
     ocots@ex@common,
-    title={\ocots@ex@mark\ocotsstring{exercise}~\thetcbcounter\ocots@ex@pointstext~:},
+    title={\ocots@ex@mark\ocotsstring{exercise}~\thetcbcounter\ocots@ex@notetext\ocots@ex@pointstext~:},
     lowerbox=ignored, #1}
 \else\ifx\ocots@solutions\ocots@sol@inline
   % ----- solutions=inline : la partie basse suit l'enonce.
   \expandafter\NewTColorBox\expandafter[\ocots@ex@counter]{exercise}{ O{} }{%
     ocots@ex@common,
-    title={\ocots@ex@mark\ocotsstring{exercise}~\thetcbcounter\ocots@ex@pointstext~:},
+    title={\ocots@ex@mark\ocotsstring{exercise}~\thetcbcounter\ocots@ex@notetext\ocots@ex@pointstext~:},
     #1}
 \else
   % ----- solutions=end : la partie basse est enregistree et rejouee plus loin.
   \expandafter\NewTColorBox\expandafter[\ocots@ex@counter]{exercise}{ O{} }{%
     ocots@ex@common,
-    title={\ocots@ex@mark\ocotsstring{exercise}~\thetcbcounter\ocots@ex@pointstext~%
+    title={\ocots@ex@mark\ocotsstring{exercise}~\thetcbcounter\ocots@ex@notetext\ocots@ex@pointstext~%
            (\ocotsstring{solution-at}~\ocotsstring{page-abbr}~%
             \pageref{ocots@sol@\thetcbcounter})~:},
     label={ocots@ex@\thetcbcounter},
@@ -293,12 +303,14 @@
     code={\ocots@sol@chapterhead},
     savelowerto={ocots-solution-\thetcbcounter.tex},
     record={\string\ocotssolutionbox{\thetcbcounter}%
-            {ocots-solution-\thetcbcounter.tex}},
+            {ocots-solution-\thetcbcounter.tex}%
+            {\unexpanded\expandafter{\ocots@ex@note}}},
     #1}
 
-  \NewTotalTColorBox{\ocotssolutionbox}{mm}{%
+  \NewTotalTColorBox{\ocotssolutionbox}{mmm}{%
     \ocotsboxstyle{solution}, breakable,
-    title={\ocotsstring{solution-of}~\ref{ocots@ex@#1}~%
+    title={\ocotsstring{solution-of}~\ref{ocots@ex@#1}%
+           \if\relax\detokenize{#3}\relax\else~(#3)\fi~%
            \ocotsstring{page-abbr}~\pageref{ocots@ex@#1}~:},
     phantomlabel={ocots@sol@#1},
     attach title to upper=~}{%
@@ -331,7 +343,7 @@
 \NewTColorBox{exercise*}{ O{} }{%
   ocots@ex@base,
   before title={\setcounter{question}{0}},
-  title={\ocots@ex@mark\ocotsstring{exercise}\ocots@ex@pointstext~:},
+  title={\ocots@ex@mark\ocotsstring{exercise}\ocots@ex@notetext\ocots@ex@pointstext~:},
   ocots@ex@starlower, #1}
 
 % Debut du corrige. En mode `none' ce qui suit est ignore par tcolorbox.
@@ -387,7 +399,7 @@
 %   \begin{exercise}[nosolution]
 \tcbset{nosolution/.style={%
   no recording, lowerbox=ignored,
-  title={\ocots@ex@mark\ocotsstring{exercise}~\thetcbcounter\ocots@ex@pointstext~:}}}
+  title={\ocots@ex@mark\ocotsstring{exercise}~\thetcbcounter\ocots@ex@notetext\ocots@ex@pointstext~:}}}
 
 % ---------------------------------------------------------------------------
 % Pilotage depuis le document

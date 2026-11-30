@@ -10,6 +10,15 @@ tag. Politique de version : [README](README.md#versions).
 
 ## Non publié
 
+### Ajouté
+
+- **Clé `note=` des exercices** (`exercise`, `exercise*`) : nomme un exercice
+  sans perdre l'en-tête habituel. `\begin{exercise}[note={Méthode de tir}]`
+  donne « Exercice 3.6.7 (Méthode de tir) (solution p. 46) : », et le corrigé
+  reporté reprend la note (« Solution de l'Exercice 3.6.7 (Méthode de tir)
+  p. 46 : »). Sans note, aucune parenthèse. Même clé que les boîtes de
+  résultats (#121).
+
 ### Corrigé
 
 - **Thème `charter` : « Command \nplus already defined »** : `newtxmath` et
@@ -17,6 +26,12 @@ tag. Politique de version : [README](README.md#versions).
   Makefile des exemples, arrêtait la compilation sous `-halt-on-error` et
   donnait un code de sortie 1. Le thème libère le nom avant `newtxmath` ; la
   tolérance du Makefile disparaît (#120).
+- **`enumerate` sans option sous beamer** (support `slides`) : `enumitem`
+  remplaçait l'`enumerate` de beamer et, sans clé `label`, bouclait
+  (« TeX capacity exceeded, grouping levels=255 »). Le support pose un libellé
+  par défaut (`1.`, `(a)`, `i.` aux couleurs de beamer) ; `\begin{enumerate}`
+  fonctionne donc sans contournement (#131). Variante de non-régression
+  `slides-enumerate`.
 - **Titre des boîtes non numérotées** (`theorem*`, `definition*`,
   `proposition*`, `corollary*`, `conjecture*`) : sans numéro, l'intitulé et le
   titre se suivaient sans séparation (« Définition Problème de contrôle

@@ -38,4 +38,13 @@ expect "1. SOLCHECK deux un"
 expect "2. SOLCHECK deux deux"
 expect "3. SOLCHECK deux trois"
 
+# note= : « Exercice 1.2 (NOTECHECK) (solution p. N) » puis, dans le corrige,
+# « Corrige de l'exercice 1.2 (NOTECHECK) p. N » : deux occurrences. Le texte
+# est lu sans les sauts de ligne, que pdftotext insere au gre de la coupure.
+flat=$(printf '%s\n' "$text" | tr '\n' ' ')
+n=$(printf '%s' "$flat" | grep -ao '(NOTECHECK)' | wc -l | tr -d ' ')
+if [ "$n" -ne 2 ]; then
+  echo "note= : (NOTECHECK) attendu 2 fois (enonce et corrige), trouve $n"; status=1
+fi
+
 exit $status
