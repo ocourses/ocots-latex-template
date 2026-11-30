@@ -12,6 +12,11 @@ tag. Politique de version : [README](README.md#versions).
 
 ### Corrigé
 
+- **Thème `charter` : « Command \nplus already defined »** : `newtxmath` et
+  `stmaryrd` définissent tous deux `\nplus`. L'erreur, tolérée par le
+  Makefile des exemples, arrêtait la compilation sous `-halt-on-error` et
+  donnait un code de sortie 1. Le thème libère le nom avant `newtxmath` ; la
+  tolérance du Makefile disparaît (#120).
 - **Titre des boîtes non numérotées** (`theorem*`, `definition*`,
   `proposition*`, `corollary*`, `conjecture*`) : sans numéro, l'intitulé et le
   titre se suivaient sans séparation (« Définition Problème de contrôle
