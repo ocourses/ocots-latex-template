@@ -352,5 +352,11 @@
 \setlist{itemsep=0.25em}
 \setitemize[1]{label={\small\textbullet}}
 \setitemize[2]{label={\small -}}
+% enumitem remplace l'enumerate de beamer ; sans clé `label`, il boucle sur le
+% modèle d'énumération de beamer (« grouping levels=255 », #131). On lui donne
+% donc un libellé par défaut, dans la couleur structurelle de beamer.
+\setenumerate[1]{label=\structure{\arabic*.}}
+\setenumerate[2]{label=\structure{(\alph*)}}
+\setenumerate[3]{label=\structure{\roman*.}}
 
 \endinput
