@@ -8,6 +8,18 @@ tag. Politique de version : [README](README.md#versions).
 
 ---
 
+## Non publié
+
+### Corrigé
+
+- **Titre des boîtes non numérotées** (`theorem*`, `definition*`,
+  `proposition*`, `corollary*`, `conjecture*`) : sans numéro, l'intitulé et le
+  titre se suivaient sans séparation (« Définition Problème de contrôle
+  optimal »). Un point les sépare désormais : « Définition. Problème de
+  contrôle optimal ». Les boîtes numérotées ne changent pas.
+
+---
+
 ## v1.17.1 — 2026-11-29
 
 ### Corrigé

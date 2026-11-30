@@ -212,10 +212,12 @@ theorem*,definition*,proposition*,corollary*,conjecture*,citedtheorem*}
     \PackageWarning{ocots}{Label `\ocots@result@label' ignored on unnumbered
       environment `#2*'}%
   \fi
+  % Sans numero, un point separe l'intitule du titre :
+  % "Definition. Probleme de controle optimal".
   \begin{tcolorbox}[
     \ocotsboxstyle{#2}, breakable,
     title={#1%
-      \ifx\ocots@result@title\@empty\else~\ocots@result@title\fi
+      \ifx\ocots@result@title\@empty\else.~\ocots@result@title\fi
       \ifx\ocots@result@note\@empty\else~(\ocots@result@note)\fi}]}
 
 \NewDocumentEnvironment{theorem}{O{} g g}
