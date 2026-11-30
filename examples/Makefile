@@ -1,10 +1,10 @@
 # Compilation des exemples du template — harnais de non-régression.
 #
-#   make                     compile tout : 16 supports, 68+20 variantes, verification
+#   make                     compile tout : 16 supports, 68+21 variantes, verification
 #   make themes              les 16 supports (4 themes x 4 supports)
 #   make themes/legacy/poly  un seul document
 #   make theme-variants      les 68 variantes de facette (matrice complete, par theme)
-#   make variants            les 20 variantes independantes du theme (lang=, solutions=, compat...)
+#   make variants            les 21 variantes independantes du theme (lang=, solutions=, compat...)
 #   make check               revérifie les journaux sans recompiler
 #   make clean               efface les auxiliaires (garde les PDF)
 #   make mrproper             efface tout, PDF compris
@@ -100,7 +100,7 @@ THEME_VARIANTS := $(foreach t,$(THEMES), \
 VARIANTS := fr-none fr-inline en-end compat header-article slides-hook slides-appendix \
             math-modules draft binding institution-inp institution-insa \
             paper-preprint paper-draft paper-fr \
-            paper-cleveref paper-cleveref-fr spacing qed-lone slides-qed-overlay td-numbering \
+            paper-cleveref paper-cleveref-fr spacing qed-lone slides-qed-overlay slides-enumerate td-numbering \
             answerspace-none answerspace-inline solutions-end solutions-headings
 
 # Le template est trouvé par TEXINPUTS : les documents n'ont plus de chemin

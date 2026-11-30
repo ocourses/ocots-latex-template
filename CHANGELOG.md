@@ -12,6 +12,12 @@ tag. Politique de version : [README](README.md#versions).
 
 ### Corrigé
 
+- **`enumerate` sans option sous beamer** (support `slides`) : `enumitem`
+  remplaçait l'`enumerate` de beamer et, sans clé `label`, bouclait
+  (« TeX capacity exceeded, grouping levels=255 »). Le support pose un libellé
+  par défaut (`1.`, `(a)`, `i.` aux couleurs de beamer) ; `\begin{enumerate}`
+  fonctionne donc sans contournement (#131). Variante de non-régression
+  `slides-enumerate`.
 - **Titre des boîtes non numérotées** (`theorem*`, `definition*`,
   `proposition*`, `corollary*`, `conjecture*`) : sans numéro, l'intitulé et le
   titre se suivaient sans séparation (« Définition Problème de contrôle

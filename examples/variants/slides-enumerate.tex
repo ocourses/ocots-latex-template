@@ -1,0 +1,26 @@
+% Variante de non-regression : enumerate sans option sous beamer
+% (ocots-latex-template#131). enumitem remplacait l'enumerate de beamer et
+% bouclait (« TeX capacity exceeded, grouping levels=255 »).
+\documentclass[9pt,t]{beamer}
+\usepackage[lang=fr, theme=ocots, math=analysis,
+            institution={n7}, author={Prénom Nom}]{ocots}
+
+\title{Le template \texttt{ocots}}
+\author{Prénom \textsc{Nom}}
+\date{2025--2026}
+
+\begin{document}
+
+\begin{frame}{Liste numérotée sans option}
+    \begin{enumerate}
+        \item premier point ;
+        \item second point :
+        \begin{enumerate}
+            \item sous-point ;
+            \item autre sous-point.
+        \end{enumerate}
+        \item troisième point.
+    \end{enumerate}
+\end{frame}
+
+\end{document}
