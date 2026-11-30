@@ -21,6 +21,11 @@ tag. Politique de version : [README](README.md#versions).
 
 ### Corrigé
 
+- **Thème `charter` : « Command \nplus already defined »** : `newtxmath` et
+  `stmaryrd` définissent tous deux `\nplus`. L'erreur, tolérée par le
+  Makefile des exemples, arrêtait la compilation sous `-halt-on-error` et
+  donnait un code de sortie 1. Le thème libère le nom avant `newtxmath` ; la
+  tolérance du Makefile disparaît (#120).
 - **`enumerate` sans option sous beamer** (support `slides`) : `enumitem`
   remplaçait l'`enumerate` de beamer et, sans clé `label`, bouclait
   (« TeX capacity exceeded, grouping levels=255 »). Le support pose un libellé

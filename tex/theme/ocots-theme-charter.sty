@@ -22,6 +22,11 @@
 % yhmath (\wideparen) et newtxmath definissent tous deux \widering : on libere
 % le nom avant de charger le second.
 \let\widering\@undefined
+% Meme collision pour \nplus, deja defini par stmaryrd : newtxmath tente un
+% repli (\centernot\plus) par \newcommand*, qui echoue avec « Command \nplus
+% already defined » (#120). On libere le nom ; \nplus prend alors le repli de
+% newtxmath, aucun module du template ne l'emploie.
+\let\nplus\@undefined
 \RequirePackage[charter,vvarbb,nosymbolsc,scaled=1.04]{newtxmath}
 \RequirePackage[scaled=0.92]{FiraSans}
 % Les titres de boite et de chapitre passent en lineale.

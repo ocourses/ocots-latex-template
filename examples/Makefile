@@ -112,13 +112,9 @@ LATEXMK := latexmk -pdf -f -interaction=nonstopmode -file-line-error \
            -emulate-aux-dir -auxdir=build
 
 # Défauts tolérés, un motif grep -E par ligne. Vide = aucune tolérance.
-# Le thème charter (newtxmath[charter], famille symbolsC désactivée pour tenir
-# dans la limite des 16 familles mathématiques de TeX sous beamer) déclenche
-# un \newcommand* \nplus déjà défini par stmaryrd : newtxmath tente un
-# repli sur \centernot\plus, mais stmaryrd l'a déjà posé. « Your command was
-# ignored » : \nplus garde la définition de stmaryrd, sans effet visible, et
-# c'est le seul symbole des ~20 replis de newtxmath à entrer en collision.
-KNOWN := newtxmath\.sty:[0-9]+:
+# (Le \nplus de newtxmath/stmaryrd sous le thème charter, toléré jusqu'à la
+# v1.17.1, est corrigé : ocots-latex-template#120.)
+KNOWN :=
 
 # Ce qui compte comme une erreur dans un .log. Avec -file-line-error, une erreur
 # est « <fichier>:<ligne>: <message> » — le fichier peut être ./x, ../../content/x,
