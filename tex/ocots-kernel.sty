@@ -77,7 +77,13 @@
 %
 %   \ocotssetboxstyle{theorem}{colframe=..., colback=...}   dans theme/
 %   \tcbset{\ocotsboxstyle{theorem}}                        dans env
-\newcommand{\ocotssetboxstyle}[2]{\tcbset{ocots@box@#1/.style={#2}}}
+%
+% Chaque style se termine par le style commun ocots@box@late (defini dans
+% ocots-env.sty) : ce qui doit s'appliquer a toutes les boites sans etre
+% ecrase par le theme. Un « after skip » du theme redefinit la cle « after »
+% entiere, et effacerait un « every box/.append style={after app=...} »
+% pose plus tot ; env y accroche les flottants differes (#137).
+\newcommand{\ocotssetboxstyle}[2]{\tcbset{ocots@box@#1/.style={#2, ocots@box@late}}}
 \newcommand{\ocotsboxstyle}[1]{ocots@box@#1}
 
 % ---------------------------------------------------------------------------

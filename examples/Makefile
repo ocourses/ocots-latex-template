@@ -64,6 +64,11 @@
 # chaque chapitre qui a un exercice corrige a son intertitre, avant son premier
 # corrige, et un chapitre sans exercice n'en a pas. Defaut silencieux lui aussi.
 #
+# `check` relit aussi variants/float-in-box.{pdf,log} avec check-float-in-box.sh :
+# une figure ou une table ecrite dans une boite est posee apres la boite la plus
+# externe, avec le bon numero, dans l'ordre, sans renvoi « ?? » ni changement de
+# l'espacement entre boites -- ocots-latex-template#137.
+#
 # `check` refuse aussi un label multiplement defini dans variants/compat : une
 # boite de l'ancienne syntaxe a clef vide (`\begin{mydefinition}{Titre}{}',
 # `myexercisecb<>') ne pose pas d'etiquette -- elle posait le prefixe seul,
@@ -101,7 +106,8 @@ VARIANTS := fr-none fr-inline en-end compat header-article slides-hook slides-ap
             math-modules draft binding institution-inp institution-insa \
             paper-preprint paper-draft paper-fr \
             paper-cleveref paper-cleveref-fr spacing qed-lone slides-qed-overlay slides-enumerate td-numbering \
-            answerspace-none answerspace-inline solutions-end solutions-headings
+            answerspace-none answerspace-inline solutions-end solutions-headings \
+            float-in-box
 
 # Le template est trouvé par TEXINPUTS : les documents n'ont plus de chemin
 # relatif à tenir à jour, contrairement au \relativePath de la v0 (défaut D12).
@@ -266,6 +272,12 @@ check:
 	    echo "  variants/solutions-headings : INTERTITRES DE CORRIGES ERRONES"; echo "$$bad" | sed 's/^/      /'; status=1; }; \
 	else \
 	  echo "  variants/solutions-headings : PDF non produit"; status=1; \
+	fi; \
+	if [ -f variants/float-in-box.pdf ] && [ -f variants/build/float-in-box.log ]; then \
+	  bad=$$(./check-float-in-box.sh variants/float-in-box.pdf variants/build/float-in-box.log 2>&1) || { \
+	    echo "  variants/float-in-box : FLOTTANTS DIFFERES ERRONES"; echo "$$bad" | sed 's/^/      /'; status=1; }; \
+	else \
+	  echo "  variants/float-in-box : PDF non produit"; status=1; \
 	fi; \
 	if [ -f themes/ocots/poly.pdf ]; then \
 	  dups=$$(./check-numbering.sh themes/ocots/poly.pdf 2>&1) || { \

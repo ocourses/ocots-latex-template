@@ -8,6 +8,22 @@ tag. Politique de version : [README](README.md#versions).
 
 ---
 
+## Non publié
+
+### Ajouté
+
+- **Figure ou tableau dans une boîte** (preuve, remarque, énoncé…) :
+  `figure`, `figure*`, `table` et `table*` écrits dans une boîte ne font plus
+  échouer la compilation (« Not in outer par mode »). Ils sont mis en file et
+  posés juste après la boîte la plus externe, comme des flottants ordinaires :
+  placement, numéro, ordre et `\label` conservés, espacement entre boîtes
+  inchangé. Rien ne change hors boîte ni en diapositives. Les styles de boîte
+  se terminent par un style commun `ocots@box@late`, appliqué après le thème
+  (#137). Variante de non-régression `float-in-box`, relue par
+  `check-float-in-box.sh`.
+
+---
+
 ## v1.18.0 — 2026-11-30
 
 ### Ajouté

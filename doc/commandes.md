@@ -528,6 +528,33 @@ Les deux marchent sur tous les supports, diapositives comprises.
 `colortbl` est chargé — le template le charge. Le fond suit le thème ; pour le
 réutiliser ailleurs : `\ocotscolor{table-stripe}`.
 
+### Figure ou tableau dans une boîte
+
+Une figure ou un tableau peut s'écrire dans une boîte (preuve, remarque,
+énoncé, exemple…), à l'endroit où il sert :
+
+```latex
+\begin{proof}
+    \newstep[Perturbation] …
+    \begin{figure}[ht!]
+        \centering
+        \input{figures/perturbation}
+        \caption{…}\label{fig:perturbation}
+    \end{figure}
+    …
+\end{proof}
+```
+
+Une boîte compose son contenu dans une boîte TeX, où LaTeX refuse les
+flottants (« Not in outer par mode ») : `figure`, `figure*`, `table` et
+`table*` y sont donc mis en file, puis posés **juste après la boîte la plus
+externe**, comme des flottants ordinaires (placement, numéro, `\label`). Un
+renvoi fonctionne avant comme après la boîte. Plusieurs flottants d'une même
+boîte gardent leur ordre, et l'espacement avec la boîte suivante ne change pas.
+
+En diapositives, beamer rend déjà les flottants non flottants : ils restent à
+leur place dans la boîte.
+
 ---
 
 ## Diapositives

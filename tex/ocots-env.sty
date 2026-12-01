@@ -453,6 +453,72 @@ theorem*,definition*,proposition*,corollary*,conjecture*,citedtheorem*}
     \fi}}
 
 % ---------------------------------------------------------------------------
+% Flottants dans une boite (ocots-latex-template#137)
+%
+% Toute boite du template est une tcolorbox, qui compose son contenu dans une
+% boite : LaTeX y refuse les flottants (« Not in outer par mode »). Une figure
+% qui illustre une etape de preuve devait donc etre sortie de la preuve.
+%
+% Dans une boite, figure, figure*, table et table* ne composent plus le
+% flottant sur place : ils le mettent en file (\ocots@float@queue), et la file
+% est videe juste apres la boite, en mode externe, ou le flottant redevient
+% ordinaire (placement, numero, \label). Les redefinitions sont locales au
+% groupe de la boite (before upper / before lower) : hors boite, rien ne
+% change. Une boite imbriquee ne vide pas la file (\ifinner y est vrai) : la
+% boite la plus externe s'en charge, dans l'ordre d'apparition.
+%
+% Le vidage suit le principe de \footnotetext ci-dessus : en mode vertical,
+% on retire l'espace qui suit la boite, on pose les flottants, puis on remet
+% l'espace, que le \addvspace de la boite suivante fusionne.
+%
+% Diapositives : beamer rend deja les flottants non flottants, et ils restent
+% a leur place dans la boite ; le mecanisme n'y est pas installe.
+% Test : examples/variants/float-in-box.tex, relu par check-float-in-box.sh.
+\newtoks\ocots@float@queue
+\newskip\ocots@float@skip
+\tcbset{ocots@box@late/.style={}}
+% #1 nom de l'environnement, #2 placement (eventuellement vide), #3 corps.
+\newcommand{\ocots@float@push}[3]{%
+  \if\relax\detokenize{#2}\relax
+    \global\ocots@float@queue\expandafter{\the\ocots@float@queue
+      \begin{#1}#3\end{#1}}%
+  \else
+    \global\ocots@float@queue\expandafter{\the\ocots@float@queue
+      \begin{#1}[#2]#3\end{#1}}%
+  \fi}
+\newcommand{\ocots@float@defer}{%
+  \RenewDocumentEnvironment{figure}{O{}+b}{\ocots@float@push{figure}{##1}{##2}}{}%
+  \RenewDocumentEnvironment{figure*}{O{}+b}{\ocots@float@push{figure*}{##1}{##2}}{}%
+  \RenewDocumentEnvironment{table}{O{}+b}{\ocots@float@push{table}{##1}{##2}}{}%
+  \RenewDocumentEnvironment{table*}{O{}+b}{\ocots@float@push{table*}{##1}{##2}}{}}
+\newcommand{\ocots@float@flush}{%
+  \ifinner\else
+    \edef\ocots@tempa{\the\ocots@float@queue}%
+    \ifx\ocots@tempa\@empty\else
+      \begingroup
+        \toks@\expandafter{\the\ocots@float@queue}%
+        \global\ocots@float@queue{}%
+        \ifvmode
+          \ocots@float@skip\lastskip\unskip
+          \the\toks@
+          \vskip\ocots@float@skip
+        \else
+          \the\toks@
+        \fi
+      \endgroup
+    \fi
+  \fi}
+% Accroche : le style commun ocots@box@late (voir ocots-kernel.sty), applique
+% apres le style du theme, dont le « after skip » ecraserait un « after app »
+% pose plus tot.
+\AddToHook{begindocument/before}{%
+  \ocots@ifcarrier{slides}{}{%
+    \tcbset{ocots@box@late/.append style={%
+      before upper app={\ocots@float@defer},
+      before lower app={\ocots@float@defer},
+      after app={\ocots@float@flush}}}}}
+
+% ---------------------------------------------------------------------------
 % Numerotation des problemes : (P_1), (P_2)...
 % Le compteur est prefixe « ocots@ » : beamer cree \c@problem au \documentclass
 % sur ses versions recentes, et \ocotsfreeenvs ne libere que les noms
