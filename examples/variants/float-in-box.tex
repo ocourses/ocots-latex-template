@@ -1,0 +1,137 @@
+% =====================================================================
+% Flottants dans une boite (ocots-latex-template#137) — lu par
+% check-float-in-box.sh
+%
+% Une figure ou une table ecrite dans une boite (preuve, remarque...) est
+% mise en file et posee juste apres la boite la plus externe. Ce document
+% doit compiler sans erreur (avant le correctif : « Not in outer par mode »),
+% et check-float-in-box.sh verifie dans le PDF et le journal :
+%   - l'ordre et les numeros des legendes (Figure 1.1 a 1.6, Table 1.1) ;
+%   - les renvois, avant et apres la boite (pas de « ?? ») ;
+%   - l'espacement entre une preuve contenant une figure placee ailleurs
+%     ([p]) et la boite suivante, egal a celui de la meme preuve sans
+%     figure (cas float / ref2, meme mesure que variants/spacing.tex).
+% =====================================================================
+\documentclass[11pt]{ocots-book}
+\usepackage[lang=fr]{ocots}
+\raggedbottom
+
+\makeatletter
+\newcommand{\gapmark}[1]{\pdfsavepos\write-1{OCOTS-POS #1 \the\pdflastypos}}
+\makeatother
+
+\newcommand{\dessin}{\fbox{\rule{0pt}{2em}\hspace{8em}}}
+
+\begin{document}
+\mainmatter
+\chapter{Flottants}
+
+% ---------------------------------------------------------------------
+% Une figure dans une preuve, citee avant et apres.
+La Figure~\ref{fig:un} illustre la preuve qui suit.
+
+\begin{proposition}
+    Enonce.
+\end{proposition}
+\begin{proof}
+    Premiere etape.
+    \begin{figure}[ht!]
+        \centering
+        \dessin
+        \caption{Premier dessin.}
+        \label{fig:un}
+    \end{figure}
+    Seconde etape, qui renvoie a la Figure~\ref{fig:un}.
+\end{proof}
+
+Apres la preuve, la Figure~\ref{fig:un} est toujours citable.
+
+% ---------------------------------------------------------------------
+% Deux figures dans une meme preuve : l'ordre est conserve.
+\begin{proof}
+    \begin{figure}[ht!]
+        \centering
+        \dessin
+        \caption{Deuxieme dessin.}
+        \label{fig:deux}
+    \end{figure}
+    Entre les deux.
+    \begin{figure}[ht!]
+        \centering
+        \dessin
+        \caption{Troisieme dessin.}
+        \label{fig:trois}
+    \end{figure}
+    Les Figures~\ref{fig:deux} et~\ref{fig:trois}.
+\end{proof}
+
+% ---------------------------------------------------------------------
+% Boites imbriquees : une preuve dans une remarque, avec une table. Seule la
+% remarque, la plus externe, vide la file.
+\begin{remark}
+    Une remarque qui contient une preuve.
+    \begin{proof}
+        \begin{table}[ht!]
+            \centering
+            \begin{tabular}{cc} a & b \end{tabular}
+            \caption{Une table.}
+            \label{tab:un}
+        \end{table}
+        Voir la Table~\ref{tab:un}.
+    \end{proof}
+\end{remark}
+
+% ---------------------------------------------------------------------
+% Sans option de placement.
+\begin{proof}
+    \begin{figure}
+        \centering
+        \dessin
+        \caption{Quatrieme dessin.}
+        \label{fig:quatre}
+    \end{figure}
+    Voir la Figure~\ref{fig:quatre}.
+\end{proof}
+
+% ---------------------------------------------------------------------
+% Hors boite : rien ne change.
+\begin{figure}[ht!]
+    \centering
+    \dessin
+    \caption{Cinquieme dessin.}
+    \label{fig:cinq}
+\end{figure}
+Voir la Figure~\ref{fig:cinq}.
+\clearpage
+
+% ---------------------------------------------------------------------
+% Espacement : une figure placee ailleurs ([p]) dans la premiere boite ne
+% doit pas changer l'ecart avec la suivante.
+\begin{proposition}
+    Enonce.
+\end{proposition}
+\begin{proof}
+    \begin{figure}[p]
+        \centering
+        \dessin
+        \caption{Sixieme dessin.}
+        \label{fig:six}
+    \end{figure}
+    Preuve.\gapmark{float-a}
+\end{proof}
+\begin{remark}
+    \gapmark{float-b}Remarque.
+\end{remark}
+\clearpage
+
+% Etalon du cas precedent : la meme preuve, sans figure, puis la remarque.
+\begin{proposition}
+    Enonce.
+\end{proposition}
+\begin{proof}
+    Preuve.\gapmark{ref2-a}
+\end{proof}
+\begin{remark}
+    \gapmark{ref2-b}Remarque.
+\end{remark}
+\end{document}
