@@ -8,6 +8,37 @@ tag. Politique de version : [README](README.md#versions).
 
 ---
 
+## Non publié
+
+### Ajouté
+
+- **Index des notions pour `ocots-paper`** : `\idx{terme}` (usage) et
+  `\idxdef{terme}` (définition, page en gras) indexent et impriment le terme ;
+  `\printindex` compose l'index sur deux colonnes, en fin de document, avec
+  une entrée dans la table des matières. `makeindex` est lancé par `latexmk`
+  (`$makeindex = 'makeindex %O -o %D %S';`). Variante `paper-index`.
+
+### Modifié
+
+- **Support `paper` : titres, table des matières, date.** `amsart` donne des
+  titres très discrets ; `ocots-paper` les redessine, avec les couleurs du
+  thème. Les parties ouvrent une page (étiquette « Partie I », titre en
+  grand, filet), numérotées en chiffres romains. Les sections, sous-sections
+  et sous-sous-sections passent en 17, 14 et 12 pt, leur numéro prenant la
+  couleur d'accent du thème. Les `\paragraph` sont en gras, avec retrait.
+  La table des matières est refaite avec `titletoc` : une colonne de numéros
+  par niveau (plus de chevauchement au-delà de 9 sections), points de
+  conduite, sections en gras, parties détachées ; seuls les numéros de page
+  portent la couleur des liens. Le bloc de titre met le titre et l'auteur en
+  grand, et affiche la date (`\today` par défaut, `\date{...}` la remplace,
+  `\date{}` la supprime) sous l'auteur, au lieu d'une note de bas de page.
+  Le contournement `\l@section` que les documents devaient poser devient
+  inutile. Les petites capitales dans un titre en gras ne retombent plus en
+  bas de casse (« Font shape bx/sc undefined ») : repli sur les petites
+  capitales de graisse normale.
+
+---
+
 ## v1.19.0 — 2026-12-01
 
 ### Ajouté

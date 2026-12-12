@@ -1,0 +1,29 @@
+\documentclass[11pt]{ocots-paper}
+\usepackage[mode=draft]{ocots}
+
+\newcommand{\R}{\mathbb{R}}
+\title[Index example]{A research paper with an index}
+\author{Ada Author}
+
+\begin{document}
+\begin{abstract}
+A minimal paper exercising the index of notions.
+\end{abstract}
+\maketitle
+\tableofcontents
+
+\part{Basics}
+\section{Notions}
+\subsection{Definitions}
+
+An \idxdef{admissible point} is a point of $\R$ satisfying the constraints; the
+\idxdef[adjoint state!second-order]{second-order adjoint} is defined later.
+
+\paragraph{Uses.} The \idx{admissible point} is used with \idx{Newton's method}.
+A \textsc{raw} title in bold must stay in small capitals:
+
+\section{\textsc{raw}: values}
+More on the \idx[adjoint state]{adjoint}.
+
+\printindex
+\end{document}

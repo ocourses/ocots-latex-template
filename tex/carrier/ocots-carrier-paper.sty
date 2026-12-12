@@ -2,6 +2,11 @@
 \ProvidesPackage{ocots-carrier-paper}[2026/09/23 v1.0 ocots -- support article de recherche]
 
 \RequirePackage{titlesec}
+% Latin Modern n'a pas de petites capitales grasses (« Font shape bx/sc
+% undefined ») : un \textsc dans un titre en gras retombait en bas de casse.
+% On substitue les petites capitales de graisse normale, qui restent des
+% petites capitales.
+\AtBeginDocument{\DeclareFontShape{T1}{lmr}{bx}{sc}{<->ssub*lmr/m/sc}{}}
 
 % Geometrie : les marges par defaut d'amsart (~4.2 cm, textwidth = 30 pc) sont
 % trop genereuses pour un manuscrit de travail ; on les reduit comme sur les
@@ -10,9 +15,141 @@
 
 \ocotsifheading{titles-article}{\ocotsheading{titles-article}}{}
 \numberwithin{equation}{section}
+
+% ---------------------------------------------------------------------------
+% Titres : amsart donne des titres tres discrets (sections en petites
+% capitales de 11 pt, parties en tete de ligne). Un article de plusieurs
+% dizaines de pages demande une hierarchie lisible : on la redessine ici, avec
+% les couleurs du theme (le numero prend la couleur `chapter', l'encre pour le
+% theme paper) et sans toucher aux formes propres au theme.
+\renewcommand{\thepart}{\Roman{part}}
+
+% Partie : nouvelle page, etiquette puis titre centres, filet fin dessous.
+\titleclass{\part}{top}
+\titleformat{\part}[display]
+  {\normalfont\centering}
+  {\color{\ocotscolor{chapter}}\large\scshape\partname\ \thepart}
+  {0.8ex}
+  {\color{\ocotscolor{section}}\huge\bfseries}
+  [\vspace{1.2ex}{\color{\ocotscolor{grey}}\titlerule[0.6pt]}]
+\titleformat{name=\part,numberless}[display]
+  {\normalfont\centering}{}{0pt}
+  {\color{\ocotscolor{section}}\huge\bfseries}
+  [\vspace{1.2ex}{\color{\ocotscolor{grey}}\titlerule[0.6pt]}]
+\titlespacing*{\part}{0pt}{6ex}{4ex}
+
+% Sections : le numero en couleur, un espace fixe avant le titre.
+\titleformat{\section}
+  {\color{\ocotscolor{section}}\normalfont\LARGE\bfseries\ocotsboxtitlefont}
+  {\color{\ocotscolor{chapter}}\thesection}{0.7em}{}
+\titleformat{\subsection}
+  {\color{\ocotscolor{subsection}}\normalfont\Large\bfseries\ocotsboxtitlefont}
+  {\color{\ocotscolor{chapter}}\thesubsection}{0.7em}{}
+\titleformat{\subsubsection}
+  {\color{\ocotscolor{subsubsection}}\normalfont\large\bfseries\ocotsboxtitlefont}
+  {\color{\ocotscolor{chapter}}\thesubsubsection}{0.7em}{}
+% Paragraphes : titre en gras dans le texte (amsart le laisse en romain), le
+% retrait de la ligne est conserve.
+\titleformat{\paragraph}[runin]
+  {\normalfont\normalsize\bfseries}{\theparagraph}{1em}{}
+\titlespacing*{\paragraph}{\parindent}{1.4ex plus .4ex minus .2ex}{0.6em}
+\titlespacing*{\section}{0pt}{4ex plus 1ex minus .3ex}{2ex plus .3ex}
+\titlespacing*{\subsection}{0pt}{3.2ex plus 1ex minus .3ex}{1.6ex plus .3ex}
+\titlespacing*{\subsubsection}{0pt}{2.6ex plus .8ex minus .2ex}{1.2ex plus .2ex}
+
+% ---------------------------------------------------------------------------
+% Table des matieres : amsart n'a pas de largeur pour les numeros (ils
+% chevauchent le titre en dessous de 10) et ne distingue pas les niveaux.
+% titletoc (fourni avec titlesec) donne une colonne de numeros par niveau,
+% des points de conduite et un trait plus marque pour les parties.
+\RequirePackage{titletoc}
+% Seuls les numeros de page portent la couleur des liens, pas tout le texte.
+\hypersetup{linktoc=page}
+\titlecontents{part}[0pt]
+  {\addvspace{1.4em}\bfseries\large}
+  {\partname\ \thecontentslabel\quad}
+  {}
+  {\hfill\contentspage}
+  [\addvspace{0.2em}]
+\titlecontents{section}[2em]
+  {\addvspace{0.35em}\bfseries}
+  {\contentslabel{2em}}
+  {\hspace*{-2em}}
+  {\titlerule*[0.5pc]{.}\contentspage}
+\titlecontents{subsection}[4.8em]
+  {}
+  {\contentslabel{2.8em}}
+  {\hspace*{-2.8em}}
+  {\titlerule*[0.5pc]{.}\contentspage}
+
+% ---------------------------------------------------------------------------
+% Bloc de titre : titre et auteur en grand, non plus en capitales de 11 pt, et
+% la date sous l'auteur (amsart la relegue dans une note de bas de page, et
+% n'en met aucune par defaut). \date{...} la remplace, \date{} la supprime.
+\def\ocots@date{\today}
+\renewcommand{\date}[1]{\gdef\ocots@date{#1}}
+\def\@settitle{%
+  \begin{center}%
+    \baselineskip1.25\baselineskip\relax
+    \color{\ocotscolor{section}}\LARGE\bfseries
+    \@title\par
+  \end{center}%
+  \vskip-0.5ex}
+\def\@setauthors{%
+  \begingroup
+  \def\thanks{\protect\thanks@warning}%
+  \begin{center}%
+    \large
+    \author@andify\authors
+    \def\\{\protect\linebreak}%
+    \authors
+    \ifx\@empty\contribs\else
+      ,\penalty-3 \space \@setcontribs
+      \@closetoccontribs
+    \fi
+    \ifx\ocots@date\@empty\else
+      \par\vskip0.8ex{\normalsize\color{black!70}\ocots@date}%
+    \fi
+  \end{center}%
+  \endgroup}
 \tcolorboxenvironment{lemma}{\ocotsboxstyle{lemma}}
 \tcolorboxenvironment{lemma*}{\ocotsboxstyle{lemma}}
 \tcolorboxenvironment{citedtheorem}{\ocotsboxstyle{theorem}}
 \tcolorboxenvironment{hypothesis}{\ocotsboxstyle{assumption}}
+
+% ---------------------------------------------------------------------------
+% Index des notions. Un article long gagne un index en fin de document, des
+% notions seulement (les symboles sont dans la section Notation).
+%
+%   \idx{terme}              imprime le terme et l'indexe
+%   \idx[cle]{texte}         imprime « texte », indexe sous « cle »
+%   \idxdef{terme}           idem, page en gras : l'endroit de la definition
+%   \idxdef[cle]{texte}
+%   \index{cle!sous-entree}  entree seule (\idx accepte aussi « a!b » en cle)
+%   \printindex              compose l'index (deux colonnes) en fin de document
+%
+% Il faut lancer makeindex ; avec latexmk :
+%   $makeindex = 'makeindex %O -o %D %S';
+% amsart fournit deja \index, \see, \printindex et theindex (pas de makeidx).
+\RequirePackage{multicol}
+\makeindex
+\newcommand{\idx}[2][]{%
+  \def\ocots@idxarg{#1}%
+  \ifx\ocots@idxarg\@empty\index{#2}\else\index{#1}\fi
+  #2\ignorespaces}
+\newcommand{\idxdef}[2][]{%
+  \def\ocots@idxarg{#1}%
+  \ifx\ocots@idxarg\@empty\index{#2|textbf}\else\index{#1|textbf}\fi
+  #2\ignorespaces}
+\renewenvironment{theindex}
+  {\clearpage
+   \section*{\indexname}%
+   \addcontentsline{toc}{section}{\indexname}%
+   \small\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}%
+   \setlength{\columnsep}{2em}%
+   \let\item\@idxitem
+   \begin{multicols}{2}}
+  {\end{multicols}}
+\renewcommand{\indexspace}{\par\vskip 0.8\baselineskip\relax}
 
 \endinput
