@@ -655,6 +655,33 @@ Les environnements `hypothesis` (compteur H1, H2, …) et `citedtheorem`
 (compteur partagé des résultats) complètent l'API commune pour les manuscrits.
 Le même corps passe d'un rendu à l'autre en changeant seulement `mode=`.
 
+### Titres, table des matières, date
+
+`ocots-paper` redessine ce qu'`amsart` laisse très discret. Chaque `\part`
+ouvre une page (« Part I », titre en grand, filet) ; les sections,
+sous-sections et sous-sous-sections font 17, 14 et 12 pt, leur numéro aux
+couleurs du thème ; les `\paragraph` sont en gras. La table des matières
+(`titletoc`) donne une colonne de numéros par niveau, des points de conduite,
+des sections en gras. Le titre et l'auteur sont en grand, et la date s'affiche
+sous l'auteur : `\today` par défaut, `\date{...}` la remplace, `\date{}` la
+supprime. Un `\textsc` dans un titre en gras reste en petites capitales.
+
+### Index des notions
+
+```latex
+... la \idxdef{matrice de masse} est ...   % page en gras : la définition
+... la \idx{méthode de Newton} ...          % usage ; \idx[clé]{texte} pour une autre clé
+\index{adjoint!second ordre}                % entrée seule, sous-entrée avec « ! »
+\printindex                                 % en fin de document, deux colonnes
+```
+
+Un index des **notions** seulement (les symboles sont dans la section
+Notation). `\idxdef` marque l'endroit où la notion est définie, `\idx` ses
+usages importants. Il faut lancer `makeindex`, par exemple avec `latexmk` :
+`$makeindex = 'makeindex %O -o %D %S';` dans le `.latexmkrc`. L'index figure
+dans la table des matières. `\idx` ne se met pas dans un titre de section ni
+dans une légende (l'argument est mobile).
+
 ### Renvois `cleveref`
 
 `cleveref` n'est pas chargé par le template : c'est au document de le faire, et

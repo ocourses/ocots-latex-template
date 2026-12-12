@@ -104,7 +104,7 @@ THEME_VARIANTS := $(foreach t,$(THEMES), \
 # compat/hooks differentes. Toutes utilisent le theme par defaut (`ocots`).
 VARIANTS := fr-none fr-inline en-end compat header-article slides-hook slides-appendix \
             math-modules draft binding institution-inp institution-insa \
-            paper-preprint paper-draft paper-fr \
+            paper-preprint paper-draft paper-fr paper-index \
             paper-cleveref paper-cleveref-fr spacing qed-lone slides-qed-overlay slides-enumerate td-numbering \
             answerspace-none answerspace-inline solutions-end solutions-headings \
             float-in-box
@@ -115,7 +115,8 @@ TEMPLATE := $(abspath ..)
 export TEXINPUTS := $(TEMPLATE)/tex//:$(TEMPLATE)/assets//:$(TEXINPUTS)
 
 LATEXMK := latexmk -pdf -f -interaction=nonstopmode -file-line-error \
-           -emulate-aux-dir -auxdir=build
+           -emulate-aux-dir -auxdir=build \
+           -e '$$makeindex = q(makeindex %O -o %D %S);'
 
 # Défauts tolérés, un motif grep -E par ligne. Vide = aucune tolérance.
 # (Le \nplus de newtxmath/stmaryrd sous le thème charter, toléré jusqu'à la
