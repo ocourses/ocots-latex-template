@@ -8,7 +8,7 @@ tag. Politique de version : [README](README.md#versions).
 
 ---
 
-## Non publié
+## v1.20.0 — 2026-12-12
 
 ### Ajouté
 
