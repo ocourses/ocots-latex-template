@@ -8,6 +8,12 @@ tag. Politique de version : [README](README.md#versions).
 
 ---
 
+## Non publié
+
+### Corrigé
+
+- **`\idx` et `\idxdef` (`ocots-paper`) avalaient l'espace suivant** : « \idxdef{system} of » donnait « systemof ». Le `\ignorespaces` final est retiré.
+
 ## v1.20.0 — 2026-12-12
 
 ### Ajouté

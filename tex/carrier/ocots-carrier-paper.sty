@@ -136,11 +136,11 @@
 \newcommand{\idx}[2][]{%
   \def\ocots@idxarg{#1}%
   \ifx\ocots@idxarg\@empty\index{#2}\else\index{#1}\fi
-  #2\ignorespaces}
+  #2}
 \newcommand{\idxdef}[2][]{%
   \def\ocots@idxarg{#1}%
   \ifx\ocots@idxarg\@empty\index{#2|textbf}\else\index{#1|textbf}\fi
-  #2\ignorespaces}
+  #2}
 \renewenvironment{theindex}
   {\clearpage
    \section*{\indexname}%
