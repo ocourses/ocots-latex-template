@@ -65,6 +65,17 @@
 \RequirePackage{titletoc}
 % Seuls les numeros de page portent la couleur des liens, pas tout le texte.
 \hypersetup{linktoc=page}
+% La reserve pour le numero de page est \rightskip + \parfillskip (fixee
+% une fois, en fonte courante) ; la boite de \contentspage vaut elle
+% \@pnumwidth, evalue dans la fonte de l'entree : en gras ou en \large
+% (sections, parties) elle est plus large et le numero deborde dans la
+% marge — chaque niveau avait son bord droit. On dimensionne la boite a
+% la reserve : la colonne est alignee quel que soit le niveau et
+% \@pnumwidth ne controle plus que la reserve (\hss : un numero trop
+% large deborde sur les points de conduite, pas dans la marge).
+\renewcommand\contentspage[1][\thecontentspage]{%
+  \hb@xt@\dimexpr\rightskip+\parfillskip\relax{\hss#1}%
+  \hspace*{-\dimexpr\rightskip+\parfillskip\relax}}
 \titlecontents{part}[0pt]
   {\addvspace{1.4em}\bfseries\large}
   {\partname\ \thecontentslabel\quad}
