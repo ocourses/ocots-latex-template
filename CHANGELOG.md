@@ -8,6 +8,21 @@ tag. Politique de version : [README](README.md#versions).
 
 ---
 
+## Non publié
+
+### Corrigé
+
+- **Table des matières (`ocots-paper`) : les numéros de page n'étaient pas
+  alignés à droite.** La boîte de `\contentspage` valait `\@pnumwidth`,
+  évalué dans la fonte de l'entrée : en gras ou en `\large` (sections,
+  parties) elle dépassait la réserve et le numéro entrait dans la marge —
+  chaque niveau avait son bord droit. La boîte prend maintenant la largeur
+  de la réserve (`\rightskip` + `\parfillskip`) ; la colonne est alignée
+  quel que soit le niveau, et un numéro trop large déborde sur les points
+  de conduite plutôt que dans la marge.
+
+---
+
 ## v1.20.1 — 2026-12-12
 
 ### Corrigé
