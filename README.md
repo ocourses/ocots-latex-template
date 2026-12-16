@@ -292,3 +292,7 @@ chaque ligne supprimée de `ocots-compat.sty` est une migration terminée.
 ```bash
 cd examples && make        # les quatre supports + les variantes d'options ; doit être VERT
 ```
+
+## Licence
+
+[MIT](LICENSE). Exception : `tex/third-party/tikzgraphicx.sty` garde sa propre licence (GPL-3), indiquée dans son en-tête.
