@@ -8,6 +8,14 @@ tag. Politique de version : [README](README.md#versions).
 
 ---
 
+## Non publié
+
+### Ajouté
+
+- **Licence** : MIT ([`LICENSE`](LICENSE)).
+
+---
+
 ## v1.20.2 — 2026-12-13
 
 ### Corrigé
