@@ -12,6 +12,8 @@ dans la PR de version, dont la fusion pose le tag. Politique de version : [READM
 
 ### Modifié
 
+- **README** : le lien vers `ocots-lint` donne sa nouvelle adresse, `ocourses/lint` (ocots/agent-rules#2).
+
 - **Workflow de release** : fusionner la PR qui transforme « Non publié » en
   `## vX.Y.Z — date` pose le tag et crée la release ; plus de tag poussé à la main.
 
