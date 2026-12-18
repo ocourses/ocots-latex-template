@@ -136,7 +136,8 @@ def verifier(vocab):
                            f"vocabulaire.json déclare {declare!r} (ancienne_syntaxe.prefixe)")
         # sans doublon : la boîte de résultat et \ocots@compat@prefixlabel
         # testent le début de la clé (\IfBeginWith) ; `label={ex:#2}` non.
-        if ajoute:
+        # (un préfixe non déclaré, ou un environnement non listé, est signalé plus haut)
+        if ajoute and "ancienne_syntaxe" in envs.get(nom, {}):
             sans_doublon = not m.group(3)
             declare = envs[nom]["ancienne_syntaxe"].get("sans_doublon")
             if declare is not sans_doublon:
