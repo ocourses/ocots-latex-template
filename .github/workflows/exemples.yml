@@ -1,0 +1,48 @@
+name: Exemples
+
+# Le harnais de non-régression des exemples (examples/Makefile, `make all`) : les 16
+# supports, leurs variantes, puis `make check` relit les journaux et les PDF
+# (erreurs LaTeX, numérotation, renvois, symboles de fin, solutions, réserves de
+# réponse…), avec ses témoins négatifs. Il ne tournait qu'à la main.
+#
+# Lourd (une centaine de compilations) : un job à part, sur les PR qui touchent les
+# sources du template ou les exemples, sur main, et à la demande. TeX Live complet
+# en conteneur ; pdftotext est exigé, car sans lui une partie de `make check` est
+# sautée en silence.
+
+on:
+  pull_request:
+    paths: ["tex/**", "assets/**", "examples/**", ".github/workflows/exemples.yml"]
+  push:
+    branches: [main]
+    paths: ["tex/**", "assets/**", "examples/**", ".github/workflows/exemples.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: exemples-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  harnais:
+    runs-on: ubuntu-latest
+    container: texlive/texlive:latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Outils de vérification
+        run: |
+          apt-get update -qq
+          apt-get install -y -qq make poppler-utils python3 >/dev/null
+          command -v pdftotext pdfinfo python3 make latexmk
+      - name: Compilation et vérification
+        working-directory: examples
+        run: make all
+      - name: Journaux
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: journaux
+          path: examples/**/build/*.log
