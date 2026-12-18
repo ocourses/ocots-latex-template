@@ -26,7 +26,7 @@ rendre visible à LaTeX :
 ### A. Sous-module git (recommandé pour un cours)
 
 ```bash
-git submodule add git@github.com:ocourses/ocots-latex-template.git template
+git submodule add https://github.com/ocots/latex-template template
 ```
 
 puis, dans le `.latexmkrc` du document (ou du dépôt) :
@@ -47,7 +47,7 @@ co-auteurs :
 
 ```bash
 mkdir -p ~/texmf/tex/latex
-ln -s /chemin/vers/ocots-latex-template/tex ~/texmf/tex/latex/ocots
+ln -s /chemin/vers/latex-template/tex ~/texmf/tex/latex/ocots
 ```
 
 `\usepackage{ocots}` fonctionne alors sans `TEXINPUTS`. (Les logos de

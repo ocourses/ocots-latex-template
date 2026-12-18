@@ -10,6 +10,10 @@ tag. Politique de version : [README](README.md#versions).
 
 ## Non publié
 
+### Modifié
+
+- **Nom** : le dépôt s'appelle désormais `ocots/latex-template` (c'était `ocots/ocots-latex-template`, et avant `ocourses/ocots-latex-template` ; les anciennes adresses redirigent). Le README donne la nouvelle adresse, en HTTPS, et l'exemple `examples/content/text.tex` aussi. Les noms du code restent : `ocots-*.sty`, la classe `ocots-paper`, `vocabulaire.json` (ocots/agent-rules#2).
+
 ### Ajouté
 
 - **Licence** : MIT ([`LICENSE`](LICENSE)).
