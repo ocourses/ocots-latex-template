@@ -2,7 +2,8 @@ name: Vocabulaire
 
 # vocabulaire.json est lu par les outils (ocots-lint) à la place de noms
 # d'environnements codés en dur : il doit dire vrai. Confronté à tex/ à
-# chaque PR et sur main.
+# chaque PR et sur main ; les tests du script vérifient qu'il refuse ce qu'il
+# doit refuser.
 
 on:
   pull_request:
@@ -18,3 +19,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: .github/scripts/verifier-vocabulaire
+      - run: python3 -m unittest discover -s .github/scripts/tests -v
