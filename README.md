@@ -257,8 +257,8 @@ Publier une version :
 
 1. une PR `chore(release): vX.Y.Z` où la section « Non publié » de
    [`CHANGELOG.md`](CHANGELOG.md) devient `## vX.Y.Z — date` ;
-2. sa fusion suffit : le workflow `release.yml` pose le tag sur le commit de
-   merge et crée la release GitHub, avec la section du CHANGELOG pour notes.
+2. sa fusion suffit : le workflow `release.yml` (l'action commune
+   `ocots/agent-rules/actions/release`) pose le tag sur le commit de merge et crée la release GitHub, avec la section du CHANGELOG pour notes.
    Aucun tag à la main.
 
 ---

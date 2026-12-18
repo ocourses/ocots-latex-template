@@ -12,6 +12,8 @@ dans la PR de version, dont la fusion pose le tag. Politique de version : [READM
 
 ### Modifié
 
+- **Workflow de release** : il appelle l'action commune `ocots/agent-rules/actions/release@v0.2.0` au lieu de sa propre copie ; `notes-de-version` est retiré (sa copie prenait la section `v1.2.1-rc.1` pour `v1.2.1`). La procédure ne change pas.
+
 - **README** : le lien vers `ocots-lint` donne sa nouvelle adresse, `ocourses/lint` (ocots/agent-rules#2).
 
 - **Workflow de release** : fusionner la PR qui transforme « Non publié » en
