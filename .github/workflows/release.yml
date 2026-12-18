@@ -1,21 +1,62 @@
 name: Release
 
-# Un tag vX.Y.Z poussé crée la release GitHub, avec pour notes la section
-# « ## vX.Y.Z » du CHANGELOG. Échoue si la section manque.
+# Tague une version quand sa PR est fusionnée. On publie en fusionnant une PR qui
+# transforme « ## Non publié » du CHANGELOG en « ## vX.Y.Z — AAAA-MM-JJ ». Sur `main`,
+# quand la première section de version du CHANGELOG n'a pas encore de tag, le commit de
+# `main` qui l'a ajoutée (le merge de la PR de version) reçoit le tag vX.Y.Z et sa
+# release GitHub, avec cette section pour notes. Rien à faire sinon ; relancé après un
+# échec, il fait ce qui reste, jamais deux fois.
 
 on:
   push:
-    tags: ["v*.*.*"]
+    branches: [main]
+    paths: [CHANGELOG.md]
+  workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
 
 jobs:
   release:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: .github/scripts/notes-de-version "$GITHUB_REF_NAME" > notes.md
-      - run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file notes.md
+        with:
+          fetch-depth: 0
+
+      - name: Plan
+        id: plan
+        run: |
+          titre=$(grep -m1 -E '^## v[0-9]' CHANGELOG.md || true)
+          if [ -z "$titre" ]; then
+            echo "## Release — rien à faire : aucune section de version dans CHANGELOG.md" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          echo "$titre" | grep -qE '^## v[0-9]+\.[0-9]+\.[0-9]+ — [0-9]{4}-[0-9]{2}-[0-9]{2}$' \
+            || { echo "titre mal formé : '$titre' (attendu : '## vX.Y.Z — AAAA-MM-JJ')" >&2; exit 1; }
+          tag=$(echo "$titre" | cut -d' ' -f2)
+          if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
+            echo "## Release — rien à faire : $tag existe" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          # Le commit de main (le merge de la PR de version) qui a ajouté le titre.
+          cible=$(git log --first-parent --diff-merges=first-parent --no-patch -1 --format=%H \
+            -G "^## $tag " -- CHANGELOG.md)
+          test -n "$cible" || { echo "aucun commit de main n'ajoute '## $tag'" >&2; exit 1; }
+          .github/scripts/notes-de-version "$tag" > notes.md
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "cible=$cible" >> "$GITHUB_OUTPUT"
+
+      - name: Tag et release
+        if: steps.plan.outputs.tag != ''
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.plan.outputs.tag }}
+          CIBLE: ${{ steps.plan.outputs.cible }}
+        run: |
+          gh release create "$TAG" --target "$CIBLE" --title "$TAG" --notes-file notes.md --latest
+          echo "## Release — $TAG posé sur $CIBLE" >> "$GITHUB_STEP_SUMMARY"

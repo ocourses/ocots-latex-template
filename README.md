@@ -255,11 +255,11 @@ Un cours épingle un **tag** plutôt qu'un commit :
 
 Publier une version :
 
-1. la section « Non publié » de [`CHANGELOG.md`](CHANGELOG.md) devient
-   `## vX.Y.Z — date` ;
-2. `git tag -a vX.Y.Z -m "…"` puis `git push origin vX.Y.Z` ;
-3. la release GitHub est créée par la CI, avec la section du CHANGELOG pour
-   notes. Elle échoue si la section manque.
+1. une PR `chore(release): vX.Y.Z` où la section « Non publié » de
+   [`CHANGELOG.md`](CHANGELOG.md) devient `## vX.Y.Z — date` ;
+2. sa fusion suffit : le workflow `release.yml` pose le tag sur le commit de
+   merge et crée la release GitHub, avec la section du CHANGELOG pour notes.
+   Aucun tag à la main.
 
 ---
 

@@ -3,14 +3,17 @@
 # Journal des versions
 
 Une section par version, la plus récente en haut. La section « Non publié »
-reçoit les changements au fil des PR ; elle devient une version au moment du
-tag. Politique de version : [README](README.md#versions).
+reçoit les changements au fil des PR ; elle devient `## vX.Y.Z — AAAA-MM-JJ`
+dans la PR de version, dont la fusion pose le tag. Politique de version : [README](README.md#versions).
 
 ---
 
 ## Non publié
 
 ### Modifié
+
+- **Workflow de release** : fusionner la PR qui transforme « Non publié » en
+  `## vX.Y.Z — date` pose le tag et crée la release ; plus de tag poussé à la main.
 
 - **Nom** : le dépôt s'appelle désormais `ocots/latex-template` (c'était `ocots/ocots-latex-template`, et avant `ocourses/ocots-latex-template` ; les anciennes adresses redirigent). Le README donne la nouvelle adresse, en HTTPS, et l'exemple `examples/content/text.tex` aussi. Les noms du code restent : `ocots-*.sty`, la classe `ocots-paper`, `vocabulaire.json` (ocots/agent-rules#2).
 
