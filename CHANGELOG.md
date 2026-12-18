@@ -25,6 +25,8 @@ dans la PR de version, dont la fusion pose le tag. Politique de version : [READM
 
 - **Tests de `verifier-vocabulaire`** (`.github/scripts/tests/`) : un témoin par sorte d'incohérence (une copie de `vocabulaire.json` altérée d'un point, que le script doit refuser) et la lecture des sources ; lancés par le workflow Vocabulaire.
 
+- **CI des exemples** (`.github/workflows/exemples.yml`) : le harnais de non-régression (`make all` dans `examples/`, puis `make check`) tourne sur les PR qui touchent `tex/`, `assets/` ou `examples/`, sur `main` et à la demande, dans TeX Live complet, avec `pdftotext` exigé ; il ne tournait qu'à la main.
+
 ### Corrigé
 
 - **`verifier-vocabulaire`** : un environnement dont la définition ajoute un préfixe au label, sans `ancienne_syntaxe` dans `vocabulaire.json` ou absent du fichier, faisait planter le script (`KeyError`) au lieu de dire quoi corriger.
